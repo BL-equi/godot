@@ -1,0 +1,8 @@
+res://node_2d.tscn
+res://scripts/main.gd
+res://scenes/player.tscn
+res://scenes/agent/agent.tscn
+res://scripts/agent/agent.gd
+res://scripts/player.gd
+res://scripts/agent/states/patrol_state.gd
+res://scripts/agent/states/chase_state.gd
