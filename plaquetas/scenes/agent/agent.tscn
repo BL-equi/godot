@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://dd11jbogk8dn2"]
+
+[ext_resource type="Script" uid="uid://b2pw11dvu75tq" path="res://scripts/agent/agent.gd" id="1_qeyy3"]
+[ext_resource type="Texture2D" uid="uid://fj1l423c3mnf" path="res://assets/agent.png" id="2_nkfwj"]
+[ext_resource type="Script" uid="uid://dh2vg3b67ew3j" path="res://scripts/agent/state_machine.gd" id="3_iuhnp"]
+[ext_resource type="Script" uid="uid://bdcgm0qwksr2u" path="res://scripts/agent/states/patrol_state.gd" id="4_52ahs"]
+[ext_resource type="Script" uid="uid://b07txgpiuv6v4" path="res://scripts/agent/states/chase_state.gd" id="5_y08pw"]
+[ext_resource type="Script" uid="uid://rcvkcw6s4dvw" path="res://scripts/agent/states/flee_state.gd" id="6_q3gef"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h8aii"]
+size = Vector2(194.74678, 197.52144)
+
+[node name="Agent" type="CharacterBody2D" unique_id=1465590238]
+script = ExtResource("1_qeyy3")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1529023046]
+position = Vector2(1, 1)
+scale = Vector2(0.16523437, 0.16523437)
+texture = ExtResource("2_nkfwj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1013108204]
+position = Vector2(-1, 1)
+scale = Vector2(0.45507813, 0.45507813)
+shape = SubResource("RectangleShape2D_h8aii")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1852324610]
+path_desired_distance = 50.0
+target_desired_distance = 80.0
+avoidance_enabled = true
+radius = 50.0
+
+[node name="StateMachine" type="Node" parent="." unique_id=1659606707]
+script = ExtResource("3_iuhnp")
+
+[node name="Patrol" type="Node" parent="StateMachine" unique_id=634522548]
+script = ExtResource("4_52ahs")
+
+[node name="Chase" type="Node" parent="StateMachine" unique_id=1503254473]
+script = ExtResource("5_y08pw")
+
+[node name="Flee" type="Node" parent="StateMachine" unique_id=2131871613]
+script = ExtResource("6_q3gef")

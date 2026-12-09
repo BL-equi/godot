@@ -1,0 +1,128 @@
+[gd_scene format=3 uid="uid://cb003veqoqjwt"]
+
+[ext_resource type="Script" uid="uid://dxptwdqvbd6t4" path="res://scripts/main.gd" id="1_0e48y"]
+[ext_resource type="PackedScene" uid="uid://dd11jbogk8dn2" path="res://scenes/agent/agent.tscn" id="1_wtcfe"]
+[ext_resource type="PackedScene" uid="uid://b751qogrcr4cm" path="res://scenes/player.tscn" id="3_epypp"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_drdpb"]
+vertices = PackedVector2Array(78, 178.42188, 100, 178.1875, 100, 498.25, 78, 699.9531, 117.890625, 564.96875, 172.03125, 619.1094, 463.25, 706.65625, 246, 638.9375, 319.96875, 619.1094, 374.10938, 564.96875, 463.25, 321.25, 392, 498.25, 392, 175.11719, 828.25, 170.54688, 738.75, 321.25, 828.25, 542.75, 738.75, 711.46875, 1114.7422, 718.02344, 1103.75, 542.75, 1112.25, 167.57031, 1103.75, 167.65625)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(3, 2, 4), PackedInt32Array(3, 4, 5), PackedInt32Array(6, 3, 5, 7), PackedInt32Array(6, 7, 8), PackedInt32Array(6, 8, 9), PackedInt32Array(10, 6, 9, 11), PackedInt32Array(10, 11, 12), PackedInt32Array(10, 12, 13, 14), PackedInt32Array(14, 13, 15, 16), PackedInt32Array(17, 16, 15, 18), PackedInt32Array(19, 17, 18, 20)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(23, 124, 1167, 112, 1170, 774, 23, 754)])
+parsed_geometry_type = 1
+agent_radius = 55.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g2els"]
+radius = 91.0
+height = 492.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h8aii"]
+size = Vector2(165.5, 487.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0rg8a"]
+size = Vector2(129, 647)
+
+[node name="Main" type="Node2D" unique_id=933519581]
+script = ExtResource("1_0e48y")
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=1247713114]
+position = Vector2(-13, -113)
+navigation_polygon = SubResource("NavigationPolygon_drdpb")
+
+[node name="Polygon2D" type="Polygon2D" parent="NavigationRegion2D" unique_id=1531174240]
+position = Vector2(11, 111)
+color = Color(0.62366265, 0, 0.07003618, 1)
+offset = Vector2(542, 372)
+polygon = PackedVector2Array(755.61523, -405.91473, -543.5095, -385.0285, -505.9143, 312.5723, 781, 375)
+uv = PackedVector2Array(789.03345, -259.711, -543.5095, -251.35648, -505.9143, 312.5723, 855.8694, 237.3818)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="NavigationRegion2D" unique_id=576283286]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D" unique_id=936924450]
+position = Vector2(246, 336)
+shape = SubResource("CapsuleShape2D_g2els")
+
+[node name="ColorRect" type="ColorRect" parent="NavigationRegion2D/StaticBody2D" unique_id=1679451044]
+offset_left = 160.0
+offset_top = 42.0
+offset_right = 332.0
+offset_bottom = 588.0
+color = Color(0.38039216, 0, 0, 1)
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="NavigationRegion2D" unique_id=175820579]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D2" unique_id=279453172]
+position = Vector2(601, 620)
+shape = SubResource("RectangleShape2D_h8aii")
+
+[node name="ColorRect" type="ColorRect" parent="NavigationRegion2D/StaticBody2D2" unique_id=1679643301]
+offset_left = 516.0
+offset_top = 372.0
+offset_right = 688.0
+offset_bottom = 918.0
+color = Color(0.38039216, 0, 0, 1)
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="NavigationRegion2D" unique_id=1618638392]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D3" unique_id=1041271761]
+position = Vector2(966, 244)
+shape = SubResource("RectangleShape2D_h8aii")
+
+[node name="ColorRect" type="ColorRect" parent="NavigationRegion2D/StaticBody2D3" unique_id=824850607]
+offset_left = 883.0
+offset_top = -61.0
+offset_right = 1055.0
+offset_bottom = 485.0
+color = Color(0.38039216, 0, 0, 1)
+
+[node name="GoalArea" type="Area2D" parent="." unique_id=614665758]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GoalArea" unique_id=826734902]
+position = Vector2(1078.5, 322.5)
+shape = SubResource("RectangleShape2D_0rg8a")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1421488325]
+
+[node name="StateLabel" type="Label" parent="HUD" unique_id=879973596]
+offset_right = 20.0
+offset_bottom = 23.0
+
+[node name="EnergyLabel" type="Label" parent="HUD" unique_id=381438660]
+offset_left = 3.0
+offset_top = 44.0
+offset_right = 23.0
+offset_bottom = 94.0
+
+[node name="SpeedBar" type="ProgressBar" parent="HUD" unique_id=1699080563]
+offset_left = 14.0
+offset_top = 117.0
+offset_right = 214.0
+offset_bottom = 144.0
+max_value = 150.0
+
+[node name="StealthLabel" type="Label" parent="HUD" unique_id=607572629]
+offset_left = 13.0
+offset_top = 156.0
+offset_right = 53.0
+offset_bottom = 179.0
+
+[node name="ResultLabel" type="Label" parent="HUD" unique_id=442210316]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 64
+
+[node name="Player" parent="." unique_id=755276508 instance=ExtResource("3_epypp")]
+position = Vector2(75, 73)
+
+[node name="Agent" parent="." unique_id=1465590238 instance=ExtResource("1_wtcfe")]
+position = Vector2(87, 542)
+waypoints = Array[Vector2]([Vector2(99, 600), Vector2(400, 600), Vector2(400, 100), Vector2(700, 100), Vector2(400, 100), Vector2(400, 600), Vector2(100, 600)])
